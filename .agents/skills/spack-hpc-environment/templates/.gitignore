@@ -1,0 +1,98 @@
+# .gitignore — ambiente Spack + projeto científico
+# Adapte ao projeto. Regra: versionar intenção/decisão/documentação; ignorar artefatos.
+
+# ---- Spack: ambiente e view ----
+# spack.yaml e spack.lock DEVEM ser versionados — não os ignore.
+.spack-env/
+.spack/
+var/spack/stage/
+var/spack/cache/
+*.spack.lock.bak
+spack.lock.bak
+__spack_path_placeholder__/
+
+# ---- Build ----
+build/
+build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+*.o
+*.obj
+*.mod
+*.a
+*.so
+*.so.*
+*.dylib
+*.exe
+compile_commands.json
+
+# ---- Saídas de job Slurm ----
+*.out
+*.err
+slurm-*.out
+slurm-*.err
+core
+core.*
+
+# ---- Resultados brutos ----
+# Preserve resultados curados em reports/final/ (ou equivalente) e ignore o resto.
+reports/*.csv
+reports/*.txt
+reports/*.json
+reports/*.dat
+!reports/final/
+!reports/README.md
+
+# ---- Logs e temporários ----
+*.log
+!docs/**/*.log
+tmp/
+.tmp/
+*.tmp
+*.swp
+*~
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ---- LaTeX (mantém .tex, .bib, .pdf final) ----
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+!docs/artigo/main.pdf
+
+# ---- Segredos: nunca versionar ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+id_rsa*
+id_ed25519*
+*credentials*
+*token*
+!**/*token*README*
+
+# ---- Sistema / editor ----
+.DS_Store
+Thumbs.db
+.vscode/settings.local.json

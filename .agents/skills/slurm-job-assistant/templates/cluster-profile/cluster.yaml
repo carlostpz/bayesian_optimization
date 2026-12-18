@@ -1,0 +1,33 @@
+# Perfil de cluster — dados globais
+# Preencha somente com fatos VERIFICADOS. O que não foi confirmado vai em unknown.
+# Consulte ../../profiles/README.md para as regras de proveniência.
+
+cluster:
+  name: <nome-do-cluster>
+  updated_at: <AAAA-MM-DD>
+  source:
+    - <comando ou arquivo que originou os dados>
+  scheduler:
+    name: slurm
+    version: <verificado>
+  os:
+    distribution: <...>
+    version: <...>
+    kernel: <...>
+  architecture: <x86_64/arm64/...>
+  topology:
+    sockets: <n>
+    cores_per_socket: <n>
+    threads_per_core: <n>
+    numa_nodes: <n>
+  network:
+    interconnect: <infiniband/ethernet/...>
+    notes: <...>
+  policies:
+    maintenance_window: <...>
+    max_jobs_per_user: <...>
+    max_submit_per_user: <...>
+  unknown:
+    - <o que não foi possível verificar>
+  notes:
+    - <limitação conhecida>

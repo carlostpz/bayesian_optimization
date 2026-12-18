@@ -1,0 +1,59 @@
+# .gitignore — pasta de job
+# Regra: versionar intenção, decisão, scripts e resultados curados;
+#        ignorar apenas artefatos reproduzíveis e volumosos.
+# Este arquivo é local à pasta jobs/<slug>/.
+
+# ---- Temporários e núcleos ----
+*.tmp
+*.bak
+*.orig
+*.swp
+*~
+core
+core.*
+.DS_Store
+
+# ---- Logs brutos de execução ----
+# Ignorados por padrão. Evidências citadas no execution-manifest.md devem ser
+# preservadas em logs/evidencias/ (abaixo) ou referenciadas por caminho.
+logs/*.out
+logs/*.err
+logs/metadata-*.txt
+!logs/evidencias/
+
+# ---- Caches e ambientes ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ---- Build local ----
+build/
+build-*/
+CMakeFiles/
+CMakeCache.txt
+*.o
+*.obj
+*.mod
+*.a
+*.so
+*.so.*
+*.exe
+
+# ---- Dados brutos grandes ----
+# Mantenha fora do repositório (scratch). Descomente se necessário:
+# scratch/
+# raw/
+# *.h5
+# *.hdf5
+# *.nc
+
+# ---- Resultados ----
+# NÃO ignore results/ por padrão: resultados curados são evidência.
+# Se houver muitos arquivos regeneráveis, ignore seletivamente:
+# results/interim/
+# results/*.tmp

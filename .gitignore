@@ -1,0 +1,63 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*~
+
+# Sessões e logs de agentes
+.copilot/
+.claude/
+.claude-flow/
+agents.log
+*.session
+
+# Artefatos de build LaTeX (as skills geram projetos em LaTeX)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+.pnpm-store/
+
+# Spack / HPC (as skills geram builds locais)
+spack-build-*/
+.spack-env/
+*.spack.lock.bak
+
+# R e saídas do script de otimização Bayesiana
+.Rhistory
+.RData
+.Rproj.user/
+Rplots.pdf
+output_seed_*.txt
+slurm-*.err
+
+# Temporários
+*.tmp
+*.bak
+*.orig

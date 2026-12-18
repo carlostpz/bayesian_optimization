@@ -1,0 +1,30 @@
+# Template de ambiente Spack — substitua os campos marcados com <...>
+# Schema verificado em Spack 0.23.1. Confirme a sintaxe em `spack config` da sua versão.
+spack:
+  specs:
+  # Fixe versão em toda raiz. Spec sem versão muda de significado quando o
+  # repositório é atualizado e invalida comparação.
+  - cmake@<versao>          # <justificativa: ex. sistema tem versão insuficiente>
+  - ninja@<versao>          # <opcional: backend de build>
+  - openblas@<versao> threads=openmp
+  # threads=openmp faz OMP_NUM_THREADS controlar o BLAS; sem isso a medição não
+  # é comparável.
+
+  view: true                # view em ./.spack-env/view (bin, include, lib)
+  concretizer:
+    unify: true             # uma configuração por dependência (comparabilidade)
+
+  packages:
+    # Exemplo de externo institucional. Repita o bloco para MPI, BLAS, Python etc.
+    cuda:
+      externals:
+      - spec: cuda@<versao-observada>          # deve casar com o prefixo real
+        prefix: <prefixo-real-lido-no-inventario>
+      buildable: false                          # instituição fornece; não compilar
+
+  # install_tree omitido de propósito: herda a configuração do usuário
+  # (~/.spack/config.yaml). NUNCA aponte para árvore institucional somente leitura.
+  # Para fixar explicitamente:
+  # config:
+  #   install_tree:
+  #     root: <diretorio-gravavel-do-projeto-ou-usuario>

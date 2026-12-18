@@ -1,0 +1,41 @@
+# Perfil de cluster — software
+# Fonte típica: module avail, module spider <pkg>, module show <mod>, nvcc --version,
+#               mpirun --version, python -V, spack --version
+# Não presuma versões default.
+
+software:
+  modules:
+    - name: <modulo>
+      version: <verificada>
+      source: <module show/comando>
+    - name: <modulo>
+      version: <verificada>
+  compilers:
+    - name: <gcc/clang/...>
+      version: <...>
+  mpi:
+    - name: <openmpi/mpich/...>
+      version: <...>
+      launcher: <srun/mpirun>
+      pmix: <true/false/unknown>
+  cuda:
+    version: <...>
+    driver: <...>
+    toolkit_path: <...>
+    compatible_compute_capabilities: []
+  python:
+    - name: <python>
+      version: <...>
+  containers:
+    - name: <apptainer/singularity/docker>
+      version: <...>
+  spack:
+    version: <...>
+    root: <...>
+    install_tree: <...>
+
+unknown:
+  - <software ou versão não verificada>
+
+notes:
+  - <conflito de módulos conhecido, limitação, etc.>

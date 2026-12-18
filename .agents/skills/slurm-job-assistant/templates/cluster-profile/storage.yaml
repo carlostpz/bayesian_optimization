@@ -1,0 +1,31 @@
+# Perfil de cluster — armazenamento
+# Fonte típica: df -h, quota -s, lfs quota, beegfs-ctl, documentação institucional.
+# Nunca presuma caminho ou política.
+
+storage:
+  filesystems:
+    - path: <caminho>
+      type: <lustre/gpfs/nfs/xfs/local>
+      purpose: <home/scratch/project/tmp>
+      mounted_on_compute_nodes: <true/false/unknown>
+      quota: <verificada ou unknown>
+      quota_unit: <GiB/inodes>
+      retention: <política de expurgo>
+      backup: <true/false/unknown>
+      verified_at: <AAAA-MM-DD>
+      source: <comando>
+    - path: <caminho-scratch>
+      type: <...>
+      purpose: scratch
+      retention: <...>
+  tmpdir:
+    path: <$TMPDIR ou /tmp>
+    capacity: <...>
+    persists_after_job: false
+  policies:
+    purge_after_days: <...>
+    sensitive_data_allowed: <true/false/unknown>
+  unknown:
+    - <sistema de arquivos ou política não verificada>
+  notes:
+    - <stripping, limites de inode, etc.>

@@ -1,0 +1,46 @@
+# Perfil de cluster — partições
+# Fonte típica: sinfo -o "%P %a %l %D %c %m %G %N" e scontrol show partition
+# Preencha apenas o verificado; mantenha unknown explícito.
+
+partitions:
+  - name: <particao>
+    default: false
+    availability: <up/down>
+    max_time: <HH:MM:SS ou infinite>
+    default_time: <HH:MM:SS>
+    min_nodes: <n>
+    max_nodes: <n>
+    nodes_total: <n>
+    cpus_per_node: <n>
+    memory_mb: <RealMemory verificado>
+    gres: <gpu:2 ou none>
+    shared: <true/false>
+    allow_groups: []
+    allow_accounts: []
+    qos: []
+    tres_limits: <...>
+    verified_at: <AAAA-MM-DD>
+    source: <comando>
+    notes:
+      - <...>
+
+  - name: <particao-gpu>
+    default: false
+    availability: <up/down>
+    max_time: <...>
+    min_nodes: 1
+    max_nodes: <...>
+    nodes_total: <...>
+    cpus_per_node: <...>
+    memory_mb: <...>
+    gres: <gpu:<n>>
+    gpu_model: <...>
+    gpu_compute_capability: <...>
+    shared: <true/false>
+    verified_at: <AAAA-MM-DD>
+    source: <comando>
+    notes:
+      - <...>
+
+unknown:
+  - <partição ou campo não verificado>
